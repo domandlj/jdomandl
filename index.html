@@ -7,34 +7,69 @@
 </head>
 <body>
 <style>
-  .ascii-art {
-    font-family: "Courier New", Courier, monospace; /* Fuente de ancho fijo */
-    white-space: pre;       /* Mantiene espacios y saltos de línea */
-    line-height: 1.05;      /* Junta un poco los renglones para que no se estire */
-    
-    /* Responsive: se achica hasta 6px en celus, se adapta según el ancho (2vw), y topa en 14px en PC */
-    font-size: clamp(6px, 2vw, 14px); 
-    
-    overflow-x: auto;       /* Si igual es muy ancho, permite deslizar hacia los lados */
-    max-width: 100%;
+  .ascii-container {
+    width: 100%;
+    overflow: hidden; /* Evita cualquier scroll horizontal */
+    display: flex;
+    justify-content: center; /* Lo centra en la pantalla */
     box-sizing: border-box;
-    display: inline-block;
-    
-    /* Estilo tipo terminal en azul */
-    background-color: #050a14; /* Fondo negro azulado */
-    color: #00bfff;            /* Azul brillante (podés usar #3b82f6 si lo querés más sobrio) */
-    padding: 12px;
-    border-radius: 8px;
   }
 
-  /* Ajuste extra solo para pantallas muy chicas (celulares) */
-  @media (max-width: 480px) {
-    .ascii-art {
-      padding: 8px;         /* Menos relleno para aprovechar más la pantalla */
-      display: block;       /* Ocupa todo el ancho disponible */
-    }
+  .ascii-art {
+    font-family: "Courier New", Courier, monospace;
+    white-space: pre;
+    line-height: 1.05;
+    font-size: 14px; /* Tamaño base en PC */
+    
+    /* Estilo terminal azul */
+    background-color: #050a14;
+    color: #00bfff;
+    padding: 16px;
+    border-radius: 8px;
+    
+    /* Clave para que se achique como una imagen desde el centro */
+    transform-origin: top center;
+    display: inline-block;
+    margin: 0;
   }
 </style>
+
+<!-- Envolvé tu pre/div en este contenedor -->
+<div class="ascii-container">
+  <pre class="ascii-art">
+  <!-- PEGÁ TU ASCII ART ACÁ -->
+  </pre>
+</div>
+
+<script>
+  function ajustarAscii() {
+    document.querySelectorAll('.ascii-container').forEach(container => {
+      const art = container.querySelector('.ascii-art');
+      if (!art) return;
+
+      // Resetea la escala para medir el tamaño real
+      art.style.transform = 'scale(1)';
+      
+      const anchoContenedor = container.clientWidth;
+      const anchoArte = art.scrollWidth;
+
+      if (anchoArte > anchoContenedor) {
+        // Calcula el porcentaje exacto para que entre sin sobrar ni faltar nada
+        const escala = anchoContenedor / anchoArte;
+        art.style.transform = `scale(${escala})`;
+        // Ajusta la altura del contenedor para que no quede espacio vacío abajo
+        container.style.height = (art.offsetHeight * escala) + 'px';
+      } else {
+        art.style.transform = 'scale(1)';
+        container.style.height = 'auto';
+      }
+    });
+  }
+
+  // Se ejecuta al cargar y cada vez que se achica/agranda la pantalla o se gira el celu
+  window.addEventListener('load', ajustarAscii);
+  window.addEventListener('resize', ajustarAscii);
+</script>
 </head>
 <body>
 
