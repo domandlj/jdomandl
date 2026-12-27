@@ -7,23 +7,34 @@
 </head>
 <body>
 <style>
+  .ascii-art {
+    font-family: "Courier New", Courier, monospace; /* Fuente de ancho fijo */
+    white-space: pre;       /* Mantiene espacios y saltos de línea */
+    line-height: 1.05;      /* Junta un poco los renglones para que no se estire */
+    
+    /* Responsive: se achica hasta 6px en celus, se adapta según el ancho (2vw), y topa en 14px en PC */
+    font-size: clamp(6px, 2vw, 14px); 
+    
+    overflow-x: auto;       /* Si igual es muy ancho, permite deslizar hacia los lados */
+    max-width: 100%;
+    box-sizing: border-box;
+    display: inline-block;
+    
+    /* Estilo tipo terminal en azul */
+    background-color: #050a14; /* Fondo negro azulado */
+    color: #00bfff;            /* Azul brillante (podés usar #3b82f6 si lo querés más sobrio) */
+    padding: 12px;
+    border-radius: 8px;
+  }
+
+  /* Ajuste extra solo para pantallas muy chicas (celulares) */
+  @media (max-width: 480px) {
     .ascii-art {
-      font-family: "Courier New", Courier, monospace; /* Fuente de ancho fijo */
-      white-space: pre;       /* Mantiene espacios y saltos de línea */
-      line-height: 1.05;      /* Junta un poco los renglones para que no se estire */
-      font-size: 14px;        /* Ajustá el tamaño según el ancho de tu arte */
-      overflow-x: auto;       /* Si no entra en la pantalla (ej. celular), agrega scroll horizontal */
-      
-      /* Estilo opcional tipo terminal */
-      background-color: #111;
-      color: #0f0;
-      padding: 16px;
-      border-radius: 8px;
-      display: inline-block;
-      max-width: 100%;
-      box-sizing: border-box;
+      padding: 8px;         /* Menos relleno para aprovechar más la pantalla */
+      display: block;       /* Ocupa todo el ancho disponible */
     }
-  </style>
+  }
+</style>
 </head>
 <body>
 
