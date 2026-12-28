@@ -1,79 +1,108 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>jdomandl</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jdomandl</title>
+
+  <!-- Tailwind CSS for layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-void: #ffffff;
+      --fg-core: #0000ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--fg-core);
+      font-family: "Courier New", Courier, monospace;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Responsive ASCII Container */
+    .ascii-container {
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      box-sizing: border-box;
+      position: relative;
+    }
+
+    .ascii-art {
+      font-family: "Courier New", Courier, monospace;
+      white-space: pre;
+      line-height: 1.05;
+      font-size: 14px;
+      background-color: var(--bg-void);
+      color: var(--fg-core);
+      padding: 0;
+      transform-origin: top center;
+      display: inline-block;
+      margin: 0;
+      user-select: none;
+    }
+
+    /* Plain minimalist blue text links */
+    .nav-link {
+      display: inline-block;
+      padding: 0.2rem 0;
+      color: var(--fg-core);
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      text-align: left;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      outline: none;
+    }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0000ff;
+    }
+  </style>
 </head>
-<body>
-<style>
-  .ascii-container {
-    width: 100%;
-    overflow: hidden; /* Evita cualquier scroll horizontal */
-    display: flex;
-    justify-content: center; /* Lo centra en la pantalla */
-    box-sizing: border-box;
-  }
+<body class="relative min-h-screen flex flex-col items-center justify-center selection:bg-[#0000ff] selection:text-white">
 
-  .ascii-art {
-    font-family: "Courier New", Courier, monospace;
-    white-space: pre;
-    line-height: 1.05;
-    font-size: 14px; /* Tamaño base en PC */
-    
-    /* Estilo terminal azul */
-    background-color: #050a14;
-    color: #00bfff;
-    padding: 16px;
-    border-radius: 8px;
-    
-    /* Clave para que se achique como una imagen desde el centro */
-    transform-origin: top center;
-    display: inline-block;
-    margin: 0;
-  }
-</style>
+  <!-- Main Wrapper -->
+  <div class="relative z-10 w-full max-w-4xl mx-auto px-6 sm:px-10 py-12 sm:py-20 flex flex-col items-start">
 
-<!-- Envolvé tu pre/div en este contenedor -->
-<div class="ascii-container">
-  <pre class="ascii-art">
-  <!-- PEGÁ TU ASCII ART ACÁ -->
-  </pre>
-</div>
+    <!-- Minimalist Name Header -->
+    <header class="w-full mb-8 sm:mb-10 text-left">
+      <h1 class="text-sm sm:text-base font-normal tracking-wide">juan domandl</h1>
+    </header>
 
-<script>
-  function ajustarAscii() {
-    document.querySelectorAll('.ascii-container').forEach(container => {
-      const art = container.querySelector('.ascii-art');
-      if (!art) return;
-
-      // Resetea la escala para medir el tamaño real
-      art.style.transform = 'scale(1)';
-      
-      const anchoContenedor = container.clientWidth;
-      const anchoArte = art.scrollWidth;
-
-      if (anchoArte > anchoContenedor) {
-        // Calcula el porcentaje exacto para que entre sin sobrar ni faltar nada
-        const escala = anchoContenedor / anchoArte;
-        art.style.transform = `scale(${escala})`;
-        // Ajusta la altura del contenedor para que no quede espacio vacío abajo
-        container.style.height = (art.offsetHeight * escala) + 'px';
-      } else {
-        art.style.transform = 'scale(1)';
-        container.style.height = 'auto';
-      }
-    });
-  }
-
-  // Se ejecuta al cargar y cada vez que se achica/agranda la pantalla o se gira el celu
-  window.addEventListener('load', ajustarAscii);
-  window.addEventListener('resize', ajustarAscii);
-</script>
-</head>
-<body>
-
-  <pre class="ascii-art">
+    <!-- Central ASCII Art Display -->
+    <main class="w-full flex flex-col items-start">
+      <section class="w-full mb-10 sm:mb-12" aria-label="ASCII Portrait">
+        <div class="ascii-container">
+          <pre class="ascii-art">
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣀⣀⣀⣀⣀⣀⣀⣀⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣀⣠⣴⣶⣿⠿⠛⠛⠛⠻⠿⣿⣿⣿⣿⣿⣶⣤⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
@@ -111,6 +140,48 @@
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
 ⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-  </pre>
+          </pre>
+        </div>
+      </section>
+
+      <!-- Navigation Links: ~> id | ~> ego | ~> superego (Vertical, Left-Aligned) -->
+      <nav
+        class="flex flex-col items-start text-left gap-1.5"
+        aria-label="Primary navigation"
+      >
+        <a href="id.html" class="nav-link">~&gt; id</a>
+        <a href="ego.html" class="nav-link">~&gt; ego</a>
+        <a href="superego.html" class="nav-link">~&gt; superego</a>
+      </nav>
+    </main>
+  </div>
+
+  <!-- Responsive ASCII Scaling Script -->
+  <script>
+    function ajustarAscii() {
+      document.querySelectorAll('.ascii-container').forEach(container => {
+        const art = container.querySelector('.ascii-art');
+        if (!art) return;
+
+        // Reset scale to measure true natural dimensions
+        art.style.transform = 'scale(1)';
+
+        const anchoContenedor = container.clientWidth;
+        const anchoArte = art.scrollWidth;
+
+        if (anchoArte > anchoContenedor && anchoContenedor > 0) {
+          const escala = anchoContenedor / anchoArte;
+          art.style.transform = `scale(${escala})`;
+          container.style.height = (art.offsetHeight * escala) + 'px';
+        } else {
+          art.style.transform = 'scale(1)';
+          container.style.height = 'auto';
+        }
+      });
+    }
+
+    window.addEventListener('load', ajustarAscii);
+    window.addEventListener('resize', ajustarAscii);
+  </script>
 </body>
 </html>
