@@ -14,7 +14,7 @@
       --fg-core: #0000ff;
     }
 
-    * {
+- {
       box-sizing: border-box;
     }
 
@@ -35,7 +35,7 @@
       width: 100%;
       overflow: hidden;
       display: flex;
-      justify-content: flex-start;
+      justify-content: center;
       box-sizing: border-box;
       position: relative;
     }
@@ -48,7 +48,7 @@
       background-color: var(--bg-void);
       color: var(--fg-core);
       padding: 0;
-      transform-origin: top left;
+      transform-origin: top center;
       display: inline-block;
       margin: 0;
       user-select: none;
@@ -57,7 +57,7 @@
     /* Plain minimalist blue text links */
     .nav-link {
       display: inline-block;
-      padding: 0.1rem 0;
+      padding: 0.2rem 0;
       color: var(--fg-core);
       font-size: 0.95rem;
       letter-spacing: 0.02em;
@@ -88,31 +88,35 @@
     }
   </style>
 </head>
-<body class="relative min-h-screen flex flex-col items-start justify-start selection:bg-[#0000ff] selection:text-white">
+<body class="relative min-h-screen flex flex-col items-center justify-center selection:bg-[#0000ff] selection:text-white">
 
   <!-- Main Wrapper -->
-  <div class="relative z-10 w-full max-w-6xl px-4 py-6 flex flex-col items-start">
+  <div class="relative z-10 w-full max-w-4xl mx-auto px-6 sm:px-10 py-12 sm:py-20 flex flex-col items-start">
 
     <!-- Minimalist Name Header -->
-    <header class="w-full mb-3 text-left">
-      <h1 class="text-sm sm:text-base font-normal tracking-wide">juan domandl / argentina / fst year after agi</h1>
+    <header class="w-full mb-8 sm:mb-10 text-left">
+      <h1 class="text-sm sm:text-base font-normal tracking-wide">juan domandl / argentina </h1>
     </header>
 
     <!-- Central ASCII Art Display -->
     <main class="w-full flex flex-col items-start">
-      <section class="w-full mb-4" aria-label="ASCII Portrait">
+      <section class="w-full mb-10 sm:mb-12" aria-label="ASCII Portrait">
         <div class="ascii-container">
-          <pre class="ascii-art">⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⢒⡧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠾⣯⢢⡀⠀⠀⠀⠀⣠⠤⠀⠀⠀⠀⠀⣠⣴⣚⣽⣴⣤
+          <pre class="ascii-art">
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⢒⡧⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣠⠾⣯⢢⡀⠀⠀⠀⠀⣠⠤⠀⠀⠀⠀⠀⣠⣴⣚⣽⣴⣤
 ⠀⠀⠤⠴⠷⡒⢀⣲⠒⠂⢙⠡⡎⠉⠂⠀⠀⠀⠠⠾⠖⠂⢩⣦⠂⣈⣝⡾⠁⠀⠁⠀⠀⠀⠈⠉⢛⢁⣤⡋⢀⣈⡈⠓⡾⠁⠀⠀
 ⠀⠀⠀⠀⠀⢉⢿⣿⣸⣾⣿⢏⡇⠀⠀⠀⠀⠀⠀⠀⠀⠱⣏⡾⠶⠿⣿⣇⠀⠀⠀⠀⠀⠀⠀⣰⣀⡸⠏⠹⠿⢿⡿⣿⡇⠀⠀⠀
 ⠀⠀⠀⠀⡰⠏⠉⣉⠀⠀⠀⠘⢏⠢⡀⠀⠀⠀⠀⠀⠀⠸⠧⡀⠀⠤⠼⠞⠁⠀⠀⠀⠀⢀⢴⠕⠁⠀⠀⠀⢀⠎⠀⠈⢧⠀⠀⠀
-⠀⠀⠀⠀⠃⠀⠀⠈⠓⠂⠀⠀⠈⠒⠉⠀⠀⠀⠀⠀⠀⠀⠈⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠘⠂⠀⠀⠀⠑⠀⠀</pre>
+⠀⠀⠀⠀⠃⠀⠀⠈⠓⠂⠀⠀⠈⠒⠉⠀⠀⠀⠀⠀⠀⠀⠈⠈⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠉⠀⠀⠀⠀⠀⠘⠂⠀⠀⠀⠑⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+          </pre>
         </div>
       </section>
 
       <!-- Navigation Links: ~> id | ~> ego | ~> superego (Vertical, Left-Aligned) -->
       <nav
-        class="flex flex-col items-start text-left gap-1"
+        class="flex flex-col items-start text-left gap-1.5"
         aria-label="Primary navigation"
       >
         <a href="id.html" class="nav-link">~&gt; id</a>
@@ -151,3 +155,4 @@
   </script>
 </body>
 </html>
+it's like it has too much borders/margins? i want lesss
