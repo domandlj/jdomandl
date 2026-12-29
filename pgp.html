@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pgp</title>
+
+  <!-- Tailwind CSS for layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-void: #ffffff;
+      --fg-core: #0000ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      color: var(--fg-core);
+      font-family: "Courier New", Courier, monospace;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .plain-link {
+      color: var(--fg-core);
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .plain-link:hover,
+    .plain-link:focus-visible {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      outline: none;
+    }
+
+    .key-block {
+      font-family: "Courier New", Courier, monospace;
+      white-space: pre;
+      overflow-x: auto;
+      border: 1px solid var(--fg-core);
+      padding: 1rem;
+      font-size: 0.75rem;
+      line-height: 1.4;
+    }
+
+    /* Minimal custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #ffffff;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #0000ff;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col items-start selection:bg-[#0000ff] selection:text-white">
+
+  <div class="w-full max-w-4xl mx-auto px-6 sm:px-10 py-12 sm:py-20 flex flex-col items-start">
+
+    <!-- Back Link -->
+    <header class="w-full mb-10 sm:mb-12 text-left">
+      <a href="index.html" class="plain-link text-sm sm:text-base tracking-wide">&lt;~</a>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-2xl text-left">
+      <h1 class="text-sm sm:text-base font-bold mb-6">pgp</h1>
+
+      <!-- Fingerprint -->
+      <p class="text-xs sm:text-sm leading-relaxed mb-6">
+        fingerprint:<br />
+        <span class="break-all">YOUR_FINGERPRINT_HERE</span>
+      </p>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap gap-6 mb-4 text-xs sm:text-sm">
+        <button id="copy-btn" class="plain-link">~&gt; copy key</button>
+        <a href="public.asc" download class="plain-link">~&gt; download .asc</a>
+      </div>
+
+      <!-- Public Key Block -->
+      <pre id="pgp-key" class="key-block">-----BEGIN PGP PUBLIC KEY BLOCK-----
+
+paste your public key from `gpg --armor --export` here
+
+-----END PGP PUBLIC KEY BLOCK-----</pre>
+    </main>
+
+  </div>
+
+  <script>
+    const copyBtn = document.getElementById('copy-btn');
+    const pgpKey = document.getElementById('pgp-key');
+
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText(pgpKey.textContent.trim()).then(() => {
+        copyBtn.textContent = '~> copied';
+        setTimeout(() => {
+          copyBtn.textContent = '~> copy key';
+        }, 2000);
+      });
+    });
+  </script>
+
+</body>
+</html>
